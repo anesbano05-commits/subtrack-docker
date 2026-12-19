@@ -1,0 +1,31 @@
+services:
+  web:
+    build: .
+    container_name: subtrack-web
+    ports:
+     - "8081:80"
+
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: subtrack_db
+      DB_USER: root
+      DB_PASS: root123
+
+  db:
+    image: mysql:8.0
+    container_name: subtrack-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: subtrack_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
